@@ -1,0 +1,138 @@
+A RUSTY BEGINNING - BEGINNER READING ORDER
+==========================================
+
+Purpose
+-------
+This guide orders the files so that each lesson builds on ideas introduced
+earlier. Read the lesson comments, run the program, and then make a small change
+of your own. The Rust programs are in src\bin and each can be run on its own.
+
+Getting ready
+-------------
+1. Open a NEW PowerShell or terminal window after the MinGW installation so
+   Windows loads the updated PATH.
+2. Open a terminal in the folder containing Cargo.toml. If needed, change
+   directory to the `a rusty beginning` folder inside your cloned repository:
+      cd "<path-to-your-repository>\a rusty beginning"
+3. This guide's commands use the Windows GNU target. If it is not installed,
+   install it and MinGW first:
+      rustup target add x86_64-pc-windows-gnu
+      scoop install mingw-winlibs
+4. Use the GNU target in the run commands below:
+      cargo run --target x86_64-pc-windows-gnu --bin <lesson-name>
+5. To check compilation of all files:
+      cargo check --all-targets
+6. To run the test lesson and all unit tests:
+      cargo test --target x86_64-pc-windows-gnu
+
+Read and run in this order
+--------------------------
+
+01. src\bin\output_comments.rs  (output_comments)
+    Learn println!, print!, format strings, Debug formatting, dbg!, and the
+    difference between ordinary comments and documentation comments.
+    Run: cargo run --target x86_64-pc-windows-gnu --bin output_comments
+
+02. src\bin\types.rs  (types)
+    Learn common integer, floating-point, boolean, character, string, array,
+    and tuple types. Notice type annotations and where Rust infers a type.
+    Run: cargo run --target x86_64-pc-windows-gnu --bin types
+
+03. src\bin\variables.rs  (variables)
+    Learn let bindings, mutability, constants, shadowing, and Rust naming
+    conventions. Compare changing a mutable binding with shadowing a name.
+    Run: cargo run --target x86_64-pc-windows-gnu --bin variables
+
+04. src\bin\functions.rs  (functions)
+    Learn how to declare and call functions, write typed parameters, return
+    values, and use the final expression as a return value.
+    Run: cargo run --target x86_64-pc-windows-gnu --bin functions
+
+05. src\bin\conditions.rs  (conditions)
+    Learn if, else if, else, boolean conditions, and using if as an expression
+    that produces a value.
+    Run: cargo run --target x86_64-pc-windows-gnu --bin conditions
+
+06. src\bin\logic.rs  (logic)
+    Learn comparisons, true/false values, && (AND), || (OR), ! (NOT), and
+    small functions that return a bool.
+    Run: cargo run --target x86_64-pc-windows-gnu --bin logic
+
+07. src\bin\loops.rs  (loops)
+    Learn loop, while, for, ranges, break, continue, and iterating over a
+    collection. Compare exclusive-end ranges (..) and inclusive-end ranges (..=).
+    Run: cargo run --target x86_64-pc-windows-gnu --bin loops
+
+08. src\bin\swapping.rs  (swapping)
+    Learn how to move two values between variables and how std::mem::swap
+    exchanges two mutable places.
+    Run: cargo run --target x86_64-pc-windows-gnu --bin swapping
+
+09. src\bin\casting.rs  (casting)
+    Learn numeric `as` casts, why narrowing can lose information, checked
+    conversions with TryFrom, and fallible parsing from text.
+    Run: cargo run --target x86_64-pc-windows-gnu --bin casting
+
+10. src\bin\collections.rs  (collections)
+    Learn growable Vec values, String, adding elements, safe lookups with get,
+    reading items by reference, and UTF-8 byte length versus character count.
+    Run: cargo run --target x86_64-pc-windows-gnu --bin collections
+
+11. src\bin\ownership.rs  (ownership)
+    Learn scope, ownership, moving, cloning, borrowing, and Copy. This is a
+    central Rust concept: revisit it whenever the compiler reports a move or
+    borrow error.
+    Run: cargo run --target x86_64-pc-windows-gnu --bin ownership
+
+12. src\bin\references.rs  (references)
+    Learn shared references (&T), mutable references (&mut T), borrowing in
+    function calls, and why Rust prevents conflicting access.
+    Run: cargo run --target x86_64-pc-windows-gnu --bin references
+
+13. src\bin\enums_match.rs  (enums_match)
+    Learn enums as a way to define a value with a known set of alternatives,
+    match for exhaustive handling, and if let for one pattern.
+    Run: cargo run --target x86_64-pc-windows-gnu --bin enums_match
+
+14. src\bin\option_result.rs  (option_result)
+    Learn Option for values that may be absent, Result for operations that
+    may fail, how to handle each with match, and how ? passes errors back.
+    Run: cargo run --target x86_64-pc-windows-gnu --bin option_result
+
+15. src\bin\structs_traits.rs  (structs_traits)
+    Learn structs for named data, impl blocks for methods and associated
+    functions, traits for shared behavior, and composition for combining data.
+    Rust does not use classes or class inheritance in the same way as some
+    languages; structs, traits, and composition are common alternatives.
+    Run: cargo run --target x86_64-pc-windows-gnu --bin structs_traits
+
+16. src\bin\modules.rs  (modules)
+    Learn how mod groups code, pub exposes selected items, private items stay
+    hidden, and use shortens a path.
+    Run: cargo run --target x86_64-pc-windows-gnu --bin modules
+
+17. src\lib.rs and src\bin\testing.rs  (testing)
+    Learn how a library exposes reusable functions, how assert!/assert_eq!
+    check expectations, and how #[test] functions are run by Cargo.
+    Run example: cargo run --target x86_64-pc-windows-gnu --bin testing
+    Run tests:   cargo test --target x86_64-pc-windows-gnu
+
+18. src\bin\keywords.rs  (keywords)
+    Review the main keywords used in these examples, including let, mut, fn,
+    if/else, loops, struct, impl, trait, match, mod, pub, and use. This is a
+    selected beginner reference, not a complete list of every Rust keyword.
+    Run: cargo run --target x86_64-pc-windows-gnu --bin keywords
+
+How to study a lesson
+---------------------
+1. Read the comments before running the program.
+2. Predict what it will print.
+3. Run the exact command listed for that lesson.
+4. Change one value or add one line, then run it again.
+5. Use cargo check --bin <lesson-name> to see compiler diagnostics for just
+   one lesson.
+6. If an intentional experiment does not compile, undo that experiment before
+   moving on. The working examples are designed to compile together.
+
+The lesson files use only the Rust standard library; no extra Rust packages
+need to be downloaded.
